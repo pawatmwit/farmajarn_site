@@ -425,6 +425,7 @@ details p{color:var(--muted);padding:0 2rem 1.1rem 0;max-width:70ch}
       <h4>Reach us</h4>
       <ul>
         <li><a data-link="messenger" href="https://m.me/farm.a.jarn" target="_blank" rel="noopener">Messenger</a></li>
+        <li><a href="https://line.me/ti/p/~0869628955" target="_blank" rel="noopener">LINE: 0869628955</a></li>
         <li><a href="https://www.facebook.com/farm.a.jarn/" target="_blank" rel="noopener">Facebook page</a></li>
         <li><a href="https://www.youtube.com/@huahinexoticeats" target="_blank" rel="noopener">YouTube</a></li>
         <li><a href="tel:+66869628955">+66 86 962 8955</a></li>
@@ -451,7 +452,7 @@ details p{color:var(--muted);padding:0 2rem 1.1rem 0;max-width:70ch}
 const SITE = {
   url: 'https://farmajarn.com/',
   messenger: 'https://m.me/farm.a.jarn',
-  lineId: '',                       // e.g. '@farmajarn'. Empty = LINE button shows a reminder.
+  lineId: '0869628955',             // personal LINE ID (same as the phone number). An official account ID starts with '@'.
   facebook: 'https://www.facebook.com/farm.a.jarn/',
   youtube: 'https://www.youtube.com/@huahinexoticeats',
   phone: '+66 86 962 8955',
@@ -758,7 +759,13 @@ function refreshForm(form){
   const pre = $('[data-msg]', form); if (pre) pre.textContent = msg;
   const m = $('[data-send="messenger"]', form); if (m) m.href = `${SITE.messenger}?text=${encodeURIComponent(msg)}`;
   const l = $('[data-send="line"]', form);
-  if (l && SITE.lineId) l.href = `https://line.me/R/oaMessage/${encodeURIComponent(SITE.lineId)}/?${encodeURIComponent(msg)}`;
+  if (l && SITE.lineId) l.href = lineLink(msg);
+}
+/* Official accounts (@id) can open a chat with the message filled in. A personal ID can only open the add-friend page. */
+function lineLink(msg){
+  const id = SITE.lineId;
+  if (id.startsWith('@')) return `https://line.me/R/oaMessage/${encodeURIComponent(id)}/${msg ? '?' + encodeURIComponent(msg) : ''}`;
+  return `https://line.me/ti/p/~${encodeURIComponent(id)}`;
 }
 function copyText(t){ try { return navigator.clipboard.writeText(t).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } }
 
@@ -1125,7 +1132,7 @@ function viewContact(){
     <div class="stack stack--lg">
       <ul class="clist">
         <li><span>Messenger</span><span><a href="${SITE.messenger}" target="_blank" rel="noopener">m.me/farm.a.jarn</a><br><span class="fine">The fastest way to reach us</span></span></li>
-        <li><span>LINE</span><span>${SITE.lineId ? esc(SITE.lineId) : '<span class="todo">[YOUR LINE ID]</span>'}</span></li>
+        <li><span>LINE</span><span>${SITE.lineId ? `<a href="${lineLink('')}" target="_blank" rel="noopener">Add us on LINE</a><br><span class="fine">LINE ID ${esc(SITE.lineId)}</span>` : '<span class="todo">[YOUR LINE ID]</span>'}</span></li>
         <li><span>Phone</span><span><a href="${SITE.phoneHref}">${SITE.phone}</a></span></li>
         <li><span>WhatsApp</span><span>${SITE.whatsapp}</span></li>
         <li><span>Email</span><span><a href="mailto:${SITE.email}">${SITE.email}</a></span></li>
@@ -1238,7 +1245,7 @@ document.addEventListener('click', e => {
     if (!form.checkValidity()){ e.preventDefault(); form.reportValidity(); say('Please fill in the marked fields first.'); return; }
     if (t.dataset.send === 'line' && !SITE.lineId){ e.preventDefault(); copyText(msg); say('LINE ID not added yet: [YOUR LINE ID]. Message copied so you can paste it.'); return; }
     copyText(msg);
-    say('Opening the chat. Your message is also copied, so paste it if the chat opens empty.');
+    say(t.dataset.send === 'line' ? `Opening LINE (ID ${SITE.lineId}). Your message is copied. Paste it into the chat.` : 'Opening the chat. Your message is also copied, so paste it if the chat opens empty.');
   }
 });
 document.addEventListener('input', e => { const f = e.target.closest('form[data-form]'); if (f) refreshForm(f); });
