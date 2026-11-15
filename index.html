@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm-a-jarn Website</title>
+<meta name="description" content="A small family farm in Cha-Am, Phetchaburi. Tree-ripened figs, heirloom tomatoes, salad greens, herbs and happy eggs. Order ahead, pick your own, or book a farm visit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Farm-a-jarn">
+<meta property="og:title" content="Farm-a-jarn. Good food, grown where you can see it.">
+<meta property="og:description" content="A small family farm in Cha-Am and Hua Hin. Order produce, join Farm-to-Fork, book a farm visit.">
+<meta property="og:url" content="https://farmajarn.com/">
+<meta property="og:image" content="https://farmajarn.com/wp-content/uploads/2022/08/farm-site.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a seed catalogue. Linen ground, ledger lists with dotted leaders,
+   framed variety labels, fig plum for action, leaf green for growing things. */
+:root{
+  color-scheme: light;
+  --paper:#F1EEE4;
+  --card:#FAF8F1;
+  --ink:#2B2622;
+  --muted:#62574C;
+  --line:#D5CEBD;
+  --fig:#5A2948;
+  --fig-deep:#3A1B30;
+  --fig-tint:#E7DAE0;
+  --leaf:#46553A;
+  --leaf-deep:#262B20;
+  --leaf-tint:#DEE3D1;
+  --honey:#B58A3C;
+  --honey-ink:#7A5A1C;
+  --honey-tint:#EEE3C8;
+  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --sans:"Figtree","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  --wrap:1180px;
+  --gut:clamp(16px,4vw,40px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+img,svg{max-width:100%;display:block}
+a{color:var(--fig);text-underline-offset:.18em}
+a:hover{color:var(--fig-deep)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1{font-size:clamp(2.5rem,5.6vw,4.3rem)}
+h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+h3{font-family:var(--serif);font-size:1.3rem;line-height:1.25}
+h4{font-family:var(--serif);font-size:1.08rem;line-height:1.3}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:2px solid var(--fig);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.stack--lg{gap:1.75rem}
+.lede{font-size:1.2rem;line-height:1.55;color:var(--muted);max-width:60ch}
+.prose{max-width:66ch;display:flex;flex-direction:column;gap:1rem}
+.label{font:600 .74rem/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--honey-ink)}
+.fine{font-size:.9rem;color:var(--muted)}
+.ital{font-family:var(--serif);font-style:italic}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:50}
+.skip:focus{left:12px;top:12px}
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.65rem 1.3rem;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font:600 .95rem/1.2 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--fig{background:var(--fig);border-color:var(--fig);color:#FBF7F0}
+.btn--fig:hover{background:var(--fig-deep);border-color:var(--fig-deep);color:#FBF7F0}
+.btn--paper{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn--paper:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.btn--onDark{border-color:rgba(241,238,228,.6);color:var(--paper)}
+.btn--onDark:hover{background:var(--paper);color:var(--ink)}
+.btn--small{min-height:44px;padding:.45rem .95rem;font-size:.86rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:hover{background:transparent;color:var(--ink)}
+.more{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;border-bottom:1px solid currentColor;padding-bottom:2px}
+.btnrow{display:flex;flex-wrap:wrap;gap:.75rem}
+
+/* notice + header */
+.notice{background:var(--fig-deep);color:#F1E7EC;font-size:.92rem;padding:.55rem 0;text-align:center}
+.notice a{color:#fff;font-weight:600}
+.site-head{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head-row{display:flex;align-items:center;gap:1.25rem;min-height:72px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand__name{font:italic 400 1.55rem/1 var(--serif);letter-spacing:.01em}
+.nav{display:flex;align-items:center;gap:.25rem}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.97rem;padding:.6rem .7rem;border-radius:2px}
+.nav a:hover{color:var(--fig)}
+.nav a[aria-current="page"]{color:var(--fig);box-shadow:inset 0 -2px 0 var(--fig)}
+.menu-btn{display:none}
+.nav .only-mobile{display:none}
+@media (max-width:1040px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.5rem var(--gut) 1rem;gap:0}
+  .nav.is-open{display:flex}
+  .nav .only-mobile{display:block}
+  .nav a{padding:.85rem .25rem;border-bottom:1px dotted var(--line)}
+  .head-cta{display:none}
+}
+
+/* sections */
+.sec{padding-block:clamp(3rem,7vw,5.5rem)}
+.sec--tight{padding-block:clamp(2rem,4.5vw,3.5rem)}
+.sec--card{background:var(--card);border-block:1px solid var(--line)}
+.sec--fig{background:var(--fig-deep);color:#F3EAEE}
+.sec--fig .label{color:#E2C98F}
+.sec--fig .lede{color:#D9C8D0}
+.sec--leaf{background:var(--leaf-tint)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem;margin-bottom:2rem}
+.sec-head .stack{gap:.6rem}
+.rule{display:flex;align-items:center;gap:1rem;color:var(--honey);margin-block:.25rem}
+.rule::before,.rule::after{content:"";flex:1;border-top:1px solid var(--line)}
+.rule .ico{width:26px;height:26px;stroke-width:1.2}
+.page-head{padding-block:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,3vw,2.5rem)}
+.page-head .stack{gap:1rem;max-width:760px}
+.crumb{font-size:.88rem;color:var(--muted)}
+.crumb a{color:var(--muted)}
+
+/* photo slots: a framed label shows until the photo loads */
+.ph{position:relative;margin:0;overflow:hidden;display:grid;place-items:center;background:var(--leaf-tint);color:var(--leaf);aspect-ratio:4/3}
+.ph::after{content:"";position:absolute;inset:8px;border:1px solid currentColor;opacity:.4;pointer-events:none;z-index:2}
+.ph:has(img)::after{border-color:#fff;opacity:.55}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ph__mark{display:grid;justify-items:center;gap:.6rem;text-align:center;padding:1.25rem}
+.ph__mark .ico{width:46px;height:46px;stroke-width:1.1}
+.ph__label{font:600 .72rem/1.3 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.ph--fig{background:var(--fig-tint);color:var(--fig)}
+.ph--honey{background:var(--honey-tint);color:var(--honey-ink)}
+
+/* hero */
+.hero{padding-block:clamp(2.5rem,6vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero .stack{gap:1.4rem}
+.hero-photo{position:relative}
+.hero-photo .ph{aspect-ratio:5/5.4}
+.hero-tag{position:absolute;left:-18px;bottom:28px;background:var(--card);border:1px solid var(--ink);padding:6px;z-index:3;max-width:250px}
+.hero-tag > div{border:1px solid var(--ink);padding:.85rem 1rem;display:flex;flex-direction:column;gap:.25rem}
+.hero-tag strong{font:400 1.25rem/1.2 var(--serif)}
+.hero-tag span{font-size:.9rem;color:var(--muted)}
+.proof{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;font-size:.93rem;color:var(--muted);padding-top:.5rem;border-top:1px solid var(--line)}
+.proof span{display:inline-flex;align-items:center;gap:.45rem}
+.proof .ico{color:var(--leaf)}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo .ph{aspect-ratio:4/3}
+  .hero-tag{left:12px;bottom:12px}
+}
+
+/* ledger */
+.ledger{list-style:none;columns:3 230px;column-gap:3rem}
+.ledger li{display:flex;align-items:baseline;gap:.5rem;padding:.5rem 0;break-inside:avoid}
+.ledger b{font:400 1.08rem/1.3 var(--serif)}
+.ledger i{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-.25em);min-width:1.5rem}
+.ledger span{font-size:.85rem;color:var(--muted);text-align:right}
+
+/* generic grids + cards */
+.grid{display:grid;gap:clamp(1.25rem,2.5vw,2rem)}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.door{display:flex;flex-direction:column;gap:.9rem;text-decoration:none;color:inherit}
+.door h3{transition:color .15s}
+.door:hover h3{color:var(--fig)}
+.door p{color:var(--muted);font-size:.98rem}
+.door .more{align-self:flex-start;color:var(--fig);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(1.25rem,2.5vw,1.9rem);display:flex;flex-direction:column;gap:.9rem}
+.card--frame{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:-7px;padding:clamp(1.6rem,3vw,2.3rem)}
+.price{font:400 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
+.price small{font:500 .9rem/1.2 var(--sans);color:var(--muted);letter-spacing:0}
+.ticks{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.ticks li{display:flex;gap:.6rem;align-items:flex-start}
+.ticks .ico{color:var(--leaf);margin-top:.28em}
+.steps{list-style:none;counter-reset:s;display:grid;gap:clamp(1.25rem,3vw,2.5rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:.5rem;border-top:1px solid var(--ink);padding-top:1rem}
+.steps li::before{content:counter(s,decimal-leading-zero);font:400 1.6rem/1 var(--display);color:var(--honey-ink)}
+.steps p{color:var(--muted);font-size:.98rem}
+
+/* fig labels */
+.figlabels{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.figlabel{background:#F6F0E6;color:var(--ink);padding:5px}
+.figlabel > div{border:1px solid var(--fig);padding:.8rem .9rem;display:flex;flex-direction:column;gap:.2rem;height:100%}
+.figlabel b{font:400 1.12rem/1.2 var(--serif)}
+.figlabel span{font:600 .68rem/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--fig)}
+.fig-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (max-width:860px){.fig-grid{grid-template-columns:1fr}}
+
+/* quotes */
+.quotes{display:grid;gap:1.5rem 2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.quotes blockquote{margin:0;font:italic 400 1.18rem/1.45 var(--serif);border-left:0;padding-top:1rem;border-top:1px solid var(--line)}
+
+/* events */
+.event{display:grid;grid-template-columns:92px minmax(0,1fr);gap:1.25rem;padding:1.25rem 0;border-top:1px solid var(--line);align-items:start}
+.event:last-child{border-bottom:1px solid var(--line)}
+.datebox{border:1px solid var(--ink);text-align:center;padding:.55rem .25rem;background:var(--card)}
+.datebox b{display:block;font:400 2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.datebox span{display:block;font:600 .7rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.event h3{margin-bottom:.25rem}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.92rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:.4rem}
+.event .btnrow{margin-top:.75rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font:600 .72rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:.38rem .6rem;border:1px solid currentColor;border-radius:999px}
+.pill--now{color:var(--leaf)}
+.pill--now::before,.pill--season::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill--season{color:var(--honey-ink)}
+.pill--season::before{background:transparent;border:1.5px solid currentColor}
+.pill--out{color:var(--muted);text-decoration:line-through}
+.pill--free{color:var(--leaf)}
+table.past{width:100%;border-collapse:collapse;font-size:.96rem}
+table.past th,table.past td{text-align:left;padding:.7rem .75rem .7rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.past th{font:600 .72rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+table.past td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll-x{overflow-x:auto}
+
+/* produce */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+@media (max-width:980px){.shop{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{min-height:44px;padding:.4rem .95rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:500 .9rem/1 var(--sans);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.prods{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+.prod{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.prod .ph{aspect-ratio:1/1}
+.prod__body{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.prod__body p{font-size:.92rem;color:var(--muted);flex:1}
+.prod__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-top:.35rem}
+.order{background:var(--card);border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;padding:1.6rem;position:sticky;top:92px;display:flex;flex-direction:column;gap:1rem}
+@media (max-width:980px){.order{position:static}}
+.basket{list-style:none;display:flex;flex-direction:column}
+.basket li{display:flex;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px dotted var(--line)}
+.basket li b{flex:1;font-weight:500}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:44px;height:44px;border:0;background:transparent;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+.qty button:hover{background:var(--leaf-tint)}
+.qty span{min-width:1.8rem;text-align:center;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-size:.95rem;padding:.5rem 0}
+
+/* forms */
+form .fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field--wide{grid-column:1/-1}
+.field label,.field legend{font:600 .82rem/1.3 var(--sans);letter-spacing:.03em}
+.field .hint{font-size:.82rem;color:var(--muted)}
+input,select,textarea{font:400 1rem/1.4 var(--sans);color:var(--ink);background:#fff;border:1px solid #A89F8E;border-radius:2px;padding:.65rem .75rem;min-height:46px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--fig);outline-offset:1px;border-color:var(--fig)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.choices{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.choice{position:relative;display:flex;gap:.65rem;align-items:flex-start;border:1px solid var(--line);background:#fff;padding:.8rem .9rem;cursor:pointer}
+.choice input{width:20px;height:20px;min-height:0;margin:.15rem 0 0;accent-color:var(--fig);flex:none}
+.choice b{display:block;font-weight:600;font-size:.97rem}
+.choice span{display:block;font-size:.85rem;color:var(--muted)}
+.choice:has(input:checked){border-color:var(--fig);box-shadow:inset 0 0 0 1px var(--fig)}
+.send{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid var(--line);padding-top:1.1rem;margin-top:.25rem}
+.msg{margin:0;background:var(--paper);border:1px dashed #A89F8E;padding:.9rem 1rem;font:400 .9rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.send__status{font-size:.92rem;color:var(--leaf);font-weight:600;min-height:1.4em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.formcard{background:var(--card);border:1px solid var(--line);padding:clamp(1.25rem,3vw,2.2rem);display:flex;flex-direction:column;gap:1.25rem}
+.formcard form{display:flex;flex-direction:column;gap:1.25rem}
+
+/* table for box contents */
+table.box{width:100%;border-collapse:collapse}
+table.box td,table.box th{padding:.75rem .75rem .75rem 0;border-bottom:1px dotted var(--muted);text-align:left;vertical-align:baseline}
+table.box th{font:400 1.08rem/1.3 var(--serif);white-space:nowrap}
+table.box td.amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--honey-ink);font-weight:600;font-size:.92rem}
+table.box td:last-child{color:var(--muted);font-size:.95rem}
+
+/* journal */
+.post-card{display:flex;flex-direction:column;gap:.75rem;text-decoration:none;color:inherit}
+.post-card:hover h3{color:var(--fig)}
+.post-card p{color:var(--muted);font-size:.97rem}
+.byline{font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.article{max-width:720px;margin-inline:auto;display:flex;flex-direction:column;gap:1.5rem}
+.article .prose p{font-size:1.1rem;line-height:1.7}
+.article .prose h3{margin-top:.5rem}
+.article ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+
+/* facebook */
+.fb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+@media (max-width:860px){.fb{grid-template-columns:1fr}}
+.fb-feed{display:flex;flex-direction:column}
+.fb-post{padding:1rem 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.3rem}
+.fb-post:last-child{border-bottom:1px solid var(--line)}
+.fb-post p{color:var(--muted);font-size:.97rem}
+.fb-frame{border:1px solid var(--line);background:#fff;min-height:200px}
+.fb-frame iframe{display:block;width:100%;height:640px;border:0}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:.2rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.9rem 0;font:400 1.12rem/1.35 var(--serif);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.5rem/1 var(--sans);color:var(--fig);flex:none}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);padding:0 2rem 1.1rem 0;max-width:70ch}
+
+/* contact list */
+.clist{list-style:none;display:flex;flex-direction:column}
+.clist li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:1rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.clist li:last-child{border-bottom:1px solid var(--line)}
+.clist span:first-child{font:600 .72rem/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.todo{background:var(--honey-tint);color:#4E3A10;padding:0 .3em;border-radius:2px;font-size:.92em}
+
+/* footer */
+.site-foot{background:var(--leaf-deep);color:#E9E6DA;margin-top:clamp(3rem,7vw,5rem)}
+.site-foot a{color:#E9E6DA;text-decoration:none}
+.site-foot a:hover{text-decoration:underline;color:#fff}
+.foot-grid{display:grid;gap:2rem 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));padding-block:clamp(2.5rem,5vw,4rem)}
+.foot-grid h4{font:600 .74rem/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#C9B67E;margin-bottom:.9rem}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:.45rem;font-size:.97rem}
+.foot-grid p{color:#B9BBA9;font-size:.97rem}
+.foot-brand{font:italic 400 1.9rem/1 var(--serif);margin-bottom:.8rem}
+.foot-base{border-top:1px solid rgba(233,230,218,.2);padding-block:1.1rem;font-size:.86rem;color:#B9BBA9;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+.foot-base a{color:#B9BBA9}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 18px rgba(43,38,34,.25)}
+@media (max-width:520px){.fab span{display:none}.fab{padding-inline:.9rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-fig" viewBox="0 0 24 24"><path d="M12 4.5S6 9.5 6 14.6a6 6 0 0 0 12 0C18 9.5 12 4.5 12 4.5z"/><path d="M12 4.5V2.2"/><path d="M12 12.5v.01M10 15.5v.01M14 15.5v.01M12 17.6v.01"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10.5 10.5 5 19 5c0 8.5-5.5 14-14 14z"/><path d="M5 19 14.5 9.5"/></symbol>
+    <symbol id="i-tomato" viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="6.6"/><path d="M12 7 9.4 5M12 7l2.6-2M12 7V3.6"/></symbol>
+    <symbol id="i-sprig" viewBox="0 0 24 24"><path d="M12 21.5V4"/><path d="M12 9C9 9 7.5 7.4 7.5 5M12 9c3 0 4.5-1.6 4.5-4M12 14c-3.2 0-5-1.6-5-4M12 14c3.2 0 5-1.6 5-4M12 19c-3.2 0-5-1.6-5-4M12 19c3.2 0 5-1.6 5-4"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.4" r="3"/><circle cx="17.3" cy="10.3" r="3"/><circle cx="15.3" cy="16.5" r="3"/><circle cx="8.7" cy="16.5" r="3"/><circle cx="6.7" cy="10.3" r="3"/></symbol>
+    <symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3.5c3.4 0 6.4 5.4 6.4 9.9a6.4 6.4 0 0 1-12.8 0c0-4.5 3-9.9 6.4-9.9z"/></symbol>
+    <symbol id="i-jar" viewBox="0 0 24 24"><path d="M8 3.5h8v3H8z"/><path d="M7.2 6.5h9.6c1 .9 1.7 2 1.7 3.5v8a2.5 2.5 0 0 1-2.5 2.5H8A2.5 2.5 0 0 1 5.5 18v-8c0-1.5.7-2.6 1.7-3.5z"/><path d="M8.5 12h7v4h-7z"/></symbol>
+    <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 3l7.6 4.5v9L12 21l-7.6-4.5v-9z"/><path d="M12 8.2l3.4 2v3.6l-3.4 2-3.4-2v-3.6z"/></symbol>
+    <symbol id="i-citrus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="1"/><path d="M12 5.5v4M12 14.5v4M5.5 12h4M14.5 12h4M7.4 7.4l2.8 2.8M13.8 13.8l2.8 2.8M16.6 7.4l-2.8 2.8M10.2 13.8l-2.8 2.8"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M6 12.5h12l-1.5 8h-9z"/><path d="M12 12.5V7"/><path d="M12 7.5C12 5 10 3.4 7.4 3.4c0 2.5 2 4.1 4.6 4.1zM12 9.8c0-2 1.6-3.6 4.2-3.6 0 2-1.6 3.6-4.2 3.6z"/></symbol>
+    <symbol id="i-mushroom" viewBox="0 0 24 24"><path d="M3.8 12.2a8.2 7.4 0 0 1 16.4 0z"/><path d="M10 12.2v6a2 2 0 0 0 4 0v-6"/></symbol>
+    <symbol id="i-beet" viewBox="0 0 24 24"><path d="M12 9.2c4 0 6 2.4 6 5.3s-3 5-6 7c-3-2-6-4.100-6-7s2-5.300 6-5.300z"/><path d="M12 9.200V3M12 6.200C10 6.200 8.500 5 8 3M12 6.200c2 0 3.500-1.200 4-3.200"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.500 8 12 3.500 20.500 8v8.500L12 21l-8.500-4.500z"/><path d="M3.500 8 12 12.500 20.500 8M12 12.500V21"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="1"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.500-6 6.500-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4c-4.700 0-8.500 3.400-8.500 7.600 0 2.300 1.100 4.300 2.900 5.700V21l3.300-1.900c.7.200 1.500.300 2.300.300 4.700 0 8.500-3.400 8.500-7.700S16.700 4 12 4z"/><path d="M7.500 13.500l3-3.200 2.500 2 3.500-2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 8.500V5l7 6.500-7 6.500v-3.600C8.500 14.400 5.500 16 3 20c.500-6 4-11 11-11.500z"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><circle cx="17" cy="9.500" r="2.500"/><path d="M16.500 14.200c2.600.2 4.500 2.400 4.500 5.300"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#app">Skip to content</a>
+<div class="notice"><div class="wrap" id="notice"></div></div>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#home" aria-label="Farm-a-jarn home">
+      <img src="https://farmajarn.com/wp-content/uploads/2022/08/logo.png" alt="" width="46" height="46">
+      <span class="brand__name">Farm-a-jarn</span>
+    </a>
+    <button class="btn btn--small menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#produce" data-nav="produce">Produce</a>
+      <a href="#farm-to-fork" data-nav="farm-to-fork">Farm-to-Fork</a>
+      <a href="#events" data-nav="events">Events</a>
+      <a href="#grow" data-nav="grow">Grow with us</a>
+      <a href="#journal" data-nav="journal">Journal</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#visit" data-nav="visit" class="only-mobile">Book a visit</a>
+    </nav>
+    <a class="btn btn--fig btn--small head-cta" href="#visit">Book a visit</a>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">Farm-a-jarn</p>
+      <p>We grow sustainably, safely and responsibly. A small family farm in Cha-Am, with a plant nursery in Hua Hin.</p>
+    </div>
+    <div>
+      <h4>Order and visit</h4>
+      <ul>
+        <li><a href="#produce">Farm produce</a></li>
+        <li><a href="#farm-to-fork">Farm-to-Fork subscription</a></li>
+        <li><a href="#visit">Book a farm visit</a></li>
+        <li><a href="#events">Events and Open Farm Day</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Grow with us</h4>
+      <ul>
+        <li><a href="#garden-rental">Garden space rental</a></li>
+        <li><a href="#consulting">Farm consulting</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#about">About the farm</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Reach us</h4>
+      <ul>
+        <li><a data-link="messenger" href="https://m.me/farm.a.jarn" target="_blank" rel="noopener">Messenger</a></li>
+        <li><a href="https://www.facebook.com/farm.a.jarn/" target="_blank" rel="noopener">Facebook page</a></li>
+        <li><a href="https://www.youtube.com/@huahinexoticeats" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="tel:+66869628955">+66 86 962 8955</a></li>
+        <li><a href="mailto:admin@farmajarn.com">admin@farmajarn.com</a></li>
+        <li>Every day, 9am to 5pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>&copy; <span id="year"></span> Farm-a-jarn, Cha-Am, Phetchaburi, Thailand</span>
+    <span><a href="#legal">Privacy Policy</a> &middot; <a href="#legal">Disclaimer</a> &middot; <a href="#legal">Terms of Use</a></span>
+  </div>
+</footer>
+
+<a class="btn btn--fig fab" href="https://m.me/farm.a.jarn" target="_blank" rel="noopener" aria-label="Message us on Messenger"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Message us</span></a>
+
+<noscript><p style="padding:2rem;text-align:center">This preview needs JavaScript to show its pages.</p></noscript>
+
+<script>
+/* ============================================================
+   SITE CONTENT. Everything the farm edits lives in this block:
+   contact details, products, plans, events, journal posts.
+   ============================================================ */
+const SITE = {
+  url: 'https://farmajarn.com/',
+  messenger: 'https://m.me/farm.a.jarn',
+  lineId: '',                       // e.g. '@farmajarn'. Empty = LINE button shows a reminder.
+  facebook: 'https://www.facebook.com/farm.a.jarn/',
+  youtube: 'https://www.youtube.com/@huahinexoticeats',
+  phone: '+66 86 962 8955',
+  phoneHref: 'tel:+66869628955',
+  whatsapp: '+66 97 072 0307',
+  email: 'admin@farmajarn.com',
+  mapChaam: 'https://maps.app.goo.gl/rV9xSb7gA29zq7x37',
+  leadDays: 2                       // earliest bookable day = today + leadDays
+};
+
+const U = 'https://farmajarn.com/wp-content/uploads/';
+const IMG = {
+  hero: U + 'IMG_1537-Edit2-scaled.jpg',
+  farm: U + '2022/08/farm-site.webp',
+  welcome: U + 'event-farm-a-jarn-3.webp',
+  garden: U + 'event-farm-a-jarn-4.webp',
+  consulting: U + 'event-farm-a-jarn-20.webp',
+  community: U + 'event-farm-a-jarn-12.webp',
+  community2: U + 'event-farm-a-jarn-8.webp',
+  box: U + 'farmbox2.webp',
+  produce: U + 'DSC04499-scaled.jpg',
+  team: U + 'ppl-1536x1152-1.webp',
+  figs: U + '2022/08/061B0A48-D399-4987-9773-16A8245C9834.png',
+  tomatoes: U + '2022/08/278907811_758644882170776_5603466471615562004_n.png',
+  salad: U + '2022/08/278471663_751848319517099_4754864056390141918_n-1-1.webp',
+  flowers: U + '2022/08/335034868_592176062810051_75567355670024140_n.webp',
+  chard: U + 'IMG_1682-scaled.jpg',
+  hotsauce: U + '2023/05/hotsauce.png',
+  jam: U + '2023/03/334229389_140088838963576_7205021598019973528_n.webp',
+  bees: U + '540474681_1116808949884376_404929890308336045_n.jpg',
+  tatsoi: U + 'image-4.png',
+  whitefish: U + 'image-1.png'
+};
+
+const CATS = [
+  ['all', 'Everything'], ['fruit', 'Fruit'], ['veg', 'Vegetables and greens'],
+  ['herb', 'Herbs and flowers'], ['egg', 'Eggs and honey'], ['pantry', 'Pantry'], ['plant', 'Plants']
+];
+/* status: now = on this week's list, season = seasonal (ask), out = sold out */
+const PRODUCTS = [
+  {id:'figs', name:'Figs', cat:'fruit', status:'now', ico:'fig', tone:'fig', img:IMG.figs, note:'tree-ripened', desc:'Tree-ripened. Soft, fragrant, jammy inside. Varieties change through the season.'},
+  {id:'finger-lime', name:'Finger lime', cat:'fruit', status:'now', ico:'citrus', tone:'honey', note:'citrus caviar', desc:'Citrus caviar. Pale pink pearls that pop. For oysters, sashimi, grilled fish and cocktails.'},
+  {id:'lemon', name:'Hawaii lemon', cat:'fruit', status:'now', ico:'citrus', tone:'honey', note:'juicy, fragrant', desc:'Juicy and fragrant. Lime and kaffir lime too, when the trees allow.'},
+  {id:'guava', name:'Taiwan guava', cat:'fruit', status:'now', ico:'leaf', tone:'leaf', note:'red and white', desc:'Red and white, mixed.'},
+  {id:'papaya', name:'Holland papaya', cat:'fruit', status:'now', ico:'leaf', tone:'honey', note:'hornbill approved', desc:'The papaya our hens and the visiting hornbills line up for.'},
+  {id:'pb-fruit', name:'Peanut butter fruit', cat:'fruit', status:'now', ico:'fig', tone:'fig', note:'yes, really', desc:'Small red fruit. Tastes the way the name says.'},
+  {id:'blackberries', name:'Blackberries', cat:'fruit', status:'out', ico:'fig', tone:'fig', note:'', desc:'From thornless, heat-tolerant plants.'},
+  {id:'mulberries', name:'Mulberries', cat:'fruit', status:'season', ico:'leaf', tone:'fig', note:'', desc:'Seasonal. Pick your own when they are ripe.'},
+  {id:'tomatoes', name:'Tomatoes', cat:'veg', status:'season', ico:'tomato', tone:'fig', img:IMG.tomatoes, note:'', desc:'Soil-grown, vine-ripened, hand-picked. Cherry, plum and heirloom varieties.'},
+  {id:'salad', name:'Salad lettuce mix', cat:'veg', status:'season', ico:'leaf', tone:'leaf', img:IMG.salad, note:'', desc:'Soil-grown salad greens, cut to order.'},
+  {id:'kale', name:'Kale', cat:'veg', status:'now', ico:'leaf', tone:'leaf', note:'Lacinato, curly', desc:'Mainly Lacinato, with curly kale in season.'},
+  {id:'chard', name:'Swiss chard', cat:'veg', status:'season', ico:'leaf', tone:'fig', img:IMG.chard, note:'', desc:'Red, pink, orange, white and yellow stems.'},
+  {id:'rocket', name:'Wild rocket', cat:'veg', status:'now', ico:'leaf', tone:'leaf', note:'peppery', desc:'Peppery leaves for salad and pizza.'},
+  {id:'beetroot', name:'Beetroot', cat:'veg', status:'now', ico:'beet', tone:'fig', note:'sweet, earthy', desc:'Sweet, earthy roots from our sandy clay soil.'},
+  {id:'cucumber', name:'Cucumber', cat:'veg', status:'now', ico:'leaf', tone:'leaf', note:'crisp', desc:'Crisp and fresh.'},
+  {id:'celery', name:'Celery', cat:'veg', status:'now', ico:'sprig', tone:'leaf', note:'', desc:'Fresh stalks and leaves.'},
+  {id:'chili', name:'Mixed chili peppers', cat:'veg', status:'now', ico:'sprig', tone:'fig', note:'mixed heat', desc:'A mix of varieties and heat levels.'},
+  {id:'mushroom', name:'Milky mushrooms', cat:'veg', status:'season', ico:'mushroom', tone:'honey', note:'', desc:'Calocybe indica. Firm, white and meaty.'},
+  {id:'genovese', name:'Italian Genovese basil', cat:'herb', status:'season', ico:'sprig', tone:'leaf', note:'', desc:'Wide, soft leaves. For pesto and raw dishes. Not the same plant as Thai basil.'},
+  {id:'thai-basil', name:'Thai basil (horapha)', cat:'herb', status:'season', ico:'sprig', tone:'fig', note:'', desc:'Purple stems, anise scent. Stands up to heat.'},
+  {id:'mint', name:'Mint', cat:'herb', status:'now', ico:'sprig', tone:'leaf', note:'', desc:'Cut fresh to order.'},
+  {id:'tarragon', name:'Tarragon', cat:'herb', status:'now', ico:'sprig', tone:'leaf', note:'', desc:'A fragrant herb that is hard to find fresh around here.'},
+  {id:'rosemary', name:'Rosemary', cat:'herb', status:'season', ico:'sprig', tone:'leaf', note:'', desc:'Woody sprigs, strong scent.'},
+  {id:'flowers', name:'Mixed edible flowers', cat:'herb', status:'season', ico:'flower', tone:'honey', img:IMG.flowers, note:'', desc:'Seasonal blooms for plates, cakes and drinks.'},
+  {id:'eggs', name:'Happy eggs', cat:'egg', status:'now', ico:'egg', tone:'honey', note:'by reservation', desc:'From hens that go outside and eat kale, herbs, figs and papaya. No antibiotics, no synthetic hormones.'},
+  {id:'honey', name:'Stingless bee honey', cat:'egg', status:'now', ico:'hex', tone:'honey', note:'Bee-yond Honey', desc:'Bee-yond Honey, from the stingless bees that pollinate the farm.'},
+  {id:'phd', name:'Pretty Hot Dang (PHD) sauce', cat:'pantry', status:'now', ico:'jar', tone:'fig', img:IMG.hotsauce, note:'fermented, medium heat', desc:'Small-batch, lacto-fermented hot sauce. Medium heat.'},
+  {id:'jam', name:'Blackberry Fig Jam', cat:'pantry', status:'now', ico:'jar', tone:'fig', img:IMG.jam, note:'keep cold', desc:'Local blackberries, figs, passion fruit, lemon and cane sugar. Keep refrigerated.'},
+  {id:'neem', name:'Neem seed extract', cat:'pantry', status:'now', ico:'jar', tone:'leaf', note:'for the garden', desc:'For your garden. Mix 1:200 with water and spray plants weekly.'},
+  {id:'plants', name:'Herb and fruit trees', cat:'plant', status:'now', ico:'pot', tone:'leaf', note:'potted', desc:'Potted herbs, fruit trees, tomato plants and more. Ask what is ready.'}
+];
+
+const FIGS = [
+  ['Kuromitsu','Japan'], ['LSU Gold','USA'], ['White Israel','Israel'], ['Raspberry Latte','USA'],
+  ['Desert King','USA'], ["Longue d'Aout",'France'], ['SW-05','Italy'], ['Brown Turkey','Turkey']
+];
+const FIGS_MORE = ['Inca Gold','JH Adriatic','Black Israel','Iraqi','Black Genoa','Deanna','Conadria'];
+
+const PLANS = [
+  {id:'season', name:'Season plan', price:'4,000', per:'per season (4 months)', blurb:'One growing season of boxes. A good way to try it.', pts:['A seasonal box twice a month','Free pickup in Cha-Am or Hua Hin','Early access to events and workshops','Come explore the farm and greenhouses']},
+  {id:'year', name:'Yearly plan', price:'11,500', per:'per year', blurb:'All three seasons. Saves 500 baht over three season plans.', pts:['A seasonal box twice a month, all year','Free pickup in Cha-Am or Hua Hin','Early access to events and workshops','Come explore the farm and greenhouses']}
+];
+const BOX = [
+  ['Salad mix','500 g','Salad lettuce, rocket, kale or Swiss chard'],
+  ['Root vegetables','200 g','Beetroot, carrot or radish'],
+  ['Herb mix','100 g','Rosemary, mint, Italian basil, cilantro or onion'],
+  ['Seasonal vegetables','','Bok choy, garlic chive, leek, celery, asparagus, baby corn, eggplant, bean, mustard green or spinach'],
+  ['Seasonal fruit','','Papaya, guava, passion fruit, fig or blackberry'],
+  ['Tomato mix','300 g','Whatever is ripe on the vine'],
+  ['Happy eggs','12','From our own hens'],
+  ['Citrus','3','Lemons or limes'],
+  ['Cucumber or squash','150 g','Depends on the season']
+];
+
+const PAST_EVENTS = [
+  ['2026-04-05','Open Farm Day','Cha-Am farm','Free'],
+  ['2025-05-10','Home Gardening 101','Hua Hin','950 THB'],
+  ['2025-04-06','Open Farm Day','Cha-Am farm','Free'],
+  ['2024-03-09','Home Gardening 101','Hua Hin',''],
+  ['2023-12-30','Winter Gardeners Meetup','Cha-Am farm','Free'],
+  ['2023-12-09','Christmas Fair','Khao Tao Beach Lodge','Free'],
+  ['2023-05-28','Gardeners Meetup','Cha-Am farm','Free'],
+  ['2023-05-14','Farmers Market','Cha-Am farm','Free'],
+  ['2022-09-17','Conscious Day tasting menu and local fair','Le Jardin, Hua Hin','Free'],
+  ['2022-06-25','BK Talks Wellness Market','The Banana Ketchup, Hua Hin','Free'],
+  ['2022-04-09','Growing Green Communities, hosted by Sang Foundation','Amara Resort, Hua Hin 94','Free']
+];
+
+const BEDS = ['Amazing Thailand, Wonderful Hua Hin','Alex & Steve',"Charlie's Corner",'Eileen & Claire','Natalie','Panpan','Patente Omi','Planet 124','S&S','Victoria & James'];
+
+const QUOTES = [
+  'My family and I had a great time on the farm tour!',
+  'We got to pick our own vegetables and learn about sustainable farming practices.',
+  'Fun and educational experience for both kids and adults.',
+  'The farm produce was fresh and delicious!',
+  'The guides were very knowledgeable and friendly.',
+  'The farm rental was an amazing experience.'
+];
+
+const FB_POSTS = [
+  ['Tomatoes','No chemical sprays here. Diseased plants come out early to protect the rest. It has been a hard year for the crop.'],
+  ['Happy eggs','Hens with outdoor access, fed kale, herbs, figs and papaya. No antibiotics or synthetic hormones. Reserve by message.'],
+  ['Figs','Grown in Cha-Am and ripened on the tree. Not picked early for a long trip.'],
+  ['Basil','Thai basil and Genovese basil are different plants. We grow both and keep them apart.']
+];
+
+/* Journal. body = array of paragraphs; strings starting with "## " are subheads, arrays are lists. */
+const POSTS = [
+  {slug:'good-figs', title:'How to spot good figs vs bad figs', cat:'Farm notes', date:'2026-03-02', ico:'fig', tone:'fig', img:IMG.figs,
+   excerpt:'Plump, slightly soft, fragrant. Anything else is a cardboard fig.',
+   body:['You are buying figs to impress dinner guests. You want good ones and you do not want to spend a fortune. We get it.',
+     'A good fig is plump and slightly soft. Juicy, fragrant, flavorful, with a jammy sweet interior and fully developed colour.',
+     'Not green, hard, tasteless. We call those cardboard figs.',
+     'Cardboard figs are picked unripe so they survive long-distance shipping. Unlike banana or papaya, figs do not keep ripening after harvest. What you buy is what you get.',
+     'If price is your primary concern, do not use figs. If you are going to eat figs, eat good figs. Do not settle for mediocre ones.',
+     'Message us to reserve.']},
+  {slug:'finger-lime', title:"This lime thinks it's caviar", cat:'Field science', date:'2026-09-01', dateLabel:'September 2026', ico:'citrus', tone:'honey',
+   excerpt:'Finger lime, from the outside in. And why you should never juice it.',
+   body:['From the outside it looks like a tiny dark cucumber. Cut it open and out come pale pink pearls. Nature\'s own popping boba.',
+     'It is finger lime. Some call it citrus caviar or caviar lime. Citrus australasica comes from the rainforests of eastern Australia, where Aboriginal Australians ate it first.',
+     'In a regular lime the juice vesicles are long and packed tight. In a finger lime they are round and loose, so they roll out like roe. Skin and pearls come in a range of colours.',
+     '## How to eat it',
+     'Cut it in half and squeeze it like toothpaste. Sour, uniquely fragrant, fresh, clean. Try it on oysters, sashimi, grilled fish, yam, miang kham, a G&T or coconut ice cream.',
+     'Do not juice it. You lose the pop.',
+     'We grow it because we want to eat it and nobody else sells it. Now we do. Message us to reserve.']},
+  {slug:'hornbills', title:'Nature gives its own review', cat:'Farm notes', date:'2026-05-25', ico:'leaf', tone:'leaf',
+   excerpt:'Oriental Pied Hornbills came for the papaya. They keep coming back.',
+   body:['Oriental Pied Hornbills have been feasting on papaya at the farm. Look closely at the photo and count. There are four.',
+     'Hornbills are seed dispersers. They carry fruit seeds across the landscape and help forests regenerate.',
+     'People often ask us about certifications and labels. They matter. But when protected wild birds choose to visit, feed and return, nature gives its own review.',
+     'Biodiversity is a living indicator of a healthy ecosystem. We see it in the pollinators, the beneficial insects and the birdsong.',
+     'Good farming is about growing more than food. It is about creating a place where nature chooses to stay.']},
+  {slug:'not-cheap', title:'Why our food is not cheap', cat:'Farm notes', date:'2026-01-30', ico:'tomato', tone:'fig', img:IMG.tomatoes,
+   excerpt:'This is not an ad. Here is what goes into the price.',
+   body:['This post is not an ad. But let\'s get real for a moment. Our farm products are not cheap, and for good reasons.',
+     'We grow what you cannot get elsewhere. Heirloom tomatoes, exotic figs, fragrant herbs, edible flowers, happy eggs from hens that live far better than the industry standard. We grow it because we want to eat it and no one else sells it.',
+     'No chemical sprays. No herbicide. No growth hormone. No antibiotics. No shortcuts.',
+     'The real cost is labor, water, seeds, grain, supplies, gas, electricity and transport.',
+     'You can SEE, TOUCH and HARVEST your own food here, and talk to real people who know agriculture and science. Not a platform. Not a middleman.',
+     'Your food, your call.']},
+  {slug:'two-basils', title:'Thai basil is not Genovese basil', cat:'Field science', ico:'sprig', tone:'leaf',
+   excerpt:'We grow both. We keep them apart. Here is how to tell.',
+   body:['We grow both. We keep them apart. We do not mix them up.',
+     'Thai basil, horapha, has purple stems, narrow leaves and an anise scent. It stands up to heat, so it goes into curries and stir-fries.',
+     'Italian Genovese basil has wide, soft, cupped leaves and a sweet scent. It bruises easily and is best raw or in pesto.',
+     'If your pesto tastes like licorice, you used the wrong one. Tell us what you are cooking when you order and we will send the right basil.']},
+  {slug:'happy-eggs', title:'What our hens eat', cat:'Farm notes', ico:'egg', tone:'honey',
+   excerpt:'Kale, herbs, figs, papaya, grass and bugs. That is the short version.',
+   body:['Our hens go outside. They eat kale, herbs, figs, papaya, grass and bugs.',
+     'No antibiotics. No synthetic hormones. A small flock, not fifty thousand.',
+     'That is why we call them happy eggs, and why they cost more than supermarket eggs.',
+     'Eggs are by reservation. Message us and we will hold a tray for you.']},
+  {slug:'stingless-bees', title:'Stingless bees at Farm-a-jarn', cat:'Field science', date:'2025-08-30', ico:'hex', tone:'honey', img:IMG.bees,
+   excerpt:'Small, native, harmless to people. And very picky about where they live.',
+   body:['Stingless bees are native tropical pollinators. They are harmless to people, children and animals.',
+     'They pollinate our crops and the native plants around the farm.',
+     'They are sensitive to pesticides and pollution. A busy hive tells us the farm is healthy.',
+     'We call their honey Bee-yond Honey. It is on the produce list when the bees can spare it.',
+     '[Full post carries over from the current site]']},
+  {slug:'tatsoi', title:'Stir-fried tatsoi with garlic', cat:'Recipes', date:'2025-02-03', ico:'leaf', tone:'leaf', img:IMG.tatsoi,
+   excerpt:'A Farm-to-Fork recipe. Six steps, three minutes in the pan.',
+   body:['Tatsoi is a mild, mustard-flavored brassica. With garlic it makes a light side dish that is ready in minutes. Serves 2.',
+     '## Ingredients',
+     ['500 g fresh tatsoi, rinsed and trimmed','3 cloves garlic, minced','1 tablespoon vegetable oil','1 teaspoon mushroom powder','1/2 teaspoon salt','1/4 teaspoon black pepper'],
+     '## Method',
+     'Heat the oil. Cook the garlic briefly. Add the tatsoi with a splash of water and stir-fry for 2 to 3 minutes until just wilted. Season and serve.',
+     '[Full step-by-step carries over from the current site]']},
+  {slug:'white-fish', title:'White fish with sweet potato and fennel', cat:'Recipes', date:'2024-10-16', ico:'sprig', tone:'honey', img:IMG.whitefish,
+   excerpt:'A Farm-to-Fork recipe. One tray, one oven, forty minutes.',
+   body:['Baked white fish with sweet potato, carrot and fennel, all marinated in garlic, lemon and olive oil. The fennel brings a mild licorice note. Serves 2.',
+     '## Ingredients',
+     ['1 large fennel bulb, sliced, plus chopped stalks and leaves','1 Japanese sweet potato, boiled and cubed','1 carrot, boiled and cubed','3 large garlic cloves, crushed','3 tablespoons olive oil','1/4 cup fresh lemon juice','1 teaspoon salt','1 teaspoon pepper','1 teaspoon fresh or dried thyme or rosemary','300 g white fish fillets, such as sea bass','1 lemon, sliced','Parsley leaves to finish'],
+     '## Method',
+     'Marinate the vegetables and fish in the garlic, lemon and olive oil. Bake at 230 C for 40 minutes in total.',
+     '[Full step-by-step carries over from the current site]']}
+];
+
+const FAQ = [
+  ['How do I order?','Message us with the items and quantities, or build a list on the produce page. Allow 2 to 3 days for harvesting and packing. Pick up in Cha-Am or Hua Hin at no charge, or have it delivered.'],
+  ['Do you deliver?','Delivery is free in the Hua Hin and Cha-Am area for orders over 1,500 THB. For smaller orders we can call a messenger and you pay on delivery.'],
+  ['Do you ship to other provinces?','Yes. We send by cold-chain shipping. The customer pays shipping and packaging.'],
+  ['Can I visit without booking?','On Open Farm Day, yes. It is the first Sunday of every month, 9am to noon, at the Cha-Am farm. On any other day please book 2 to 3 days ahead. Please do not come without an appointment.'],
+  ['Is the farm certified organic?','No. We chose not to pursue certification. We would rather you come and see how the food is grown.'],
+  ['How do you handle pests and diseases?','We use Integrated Pest Management. That means monitoring, action thresholds and biological controls. For disease we use cultural methods, wood vinegar and neem extract.'],
+  ['Where else can I buy your figs and jams?','Douce France by L\'Occitan in Hua Hin is a retail pickup point for our figs and jams.'],
+  ['What can I grow in a rental bed?','Salad greens, kale, rocket, sweet potato, radish, beet and tomato are common choices. Asparagus and pepper may need more than one season. Figs and blackberries grow in the greenhouse spaces. Some varieties that do well in the US or Europe may not thrive here.'],
+  ['What if a crop fails in my rental bed?','You receive up to 80% of a comparable harvest from our production beds, though not always the same crop. If nothing can be harvested by the end of the season, which is unlikely, you get a refund.'],
+  ['How is produce from my bed delivered?','Rentals include free delivery 1 to 2 times per season in Cha-Am and Hua Hin. Elsewhere we ship cold-chain at your cost. Crops that harvest continuously may need a different schedule at a small extra fee. You can also come and pick from your bed.'],
+  ['Are seeds and plants provided?','Basic crop seeds and plants are provided at reasonable prices. We can source specialty seeds from suppliers we trust.']
+];
+
+/* ============================================================ helpers */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const icon = (n, cls = '') => `<svg class="ico ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function ph(o){
+  const style = o.ratio ? ` style="aspect-ratio:${o.ratio}"` : '';
+  return `<figure class="ph ph--${o.tone || 'leaf'}"${style}><div class="ph__mark">${icon(o.ico || 'leaf')}<span class="ph__label">${esc(o.label)}</span></div>${o.src ? `<img src="${o.src}" alt="${esc(o.alt || o.label)}" loading="lazy" decoding="async">` : ''}</figure>`;
+}
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = (d, o) => d.toLocaleDateString('en-GB', o);
+const longDate = d => fmt(d, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/* Open Farm Day = first Sunday of each month, 9am to noon */
+function openFarmDays(n){
+  const out = [], now = new Date();
+  let y = now.getFullYear(), m = now.getMonth();
+  while (out.length < n){
+    const d = new Date(y, m, 1);
+    d.setDate(1 + ((7 - d.getDay()) % 7));
+    const end = new Date(d); end.setHours(12, 0, 0, 0);
+    if (end > now) out.push(d);
+    if (++m > 11){ m = 0; y++; }
+  }
+  return out;
+}
+const OPEN_DAYS = openFarmDays(3);
+const minDate = () => { const d = new Date(); d.setDate(d.getDate() + SITE.leadDays); return iso(d); };
+
+/* ============================================================ request forms */
+function sendBlock(){
+  return `<div class="send">
+    <p class="label">Your message to the farm</p>
+    <pre class="msg" data-msg></pre>
+    <div class="btnrow">
+      <a class="btn btn--fig" data-send="messenger" href="${SITE.messenger}" target="_blank" rel="noopener">${icon('chat')}Send on Messenger</a>
+      <a class="btn" data-send="line" href="#contact" target="_blank" rel="noopener">Send on LINE</a>
+      <button type="button" class="btn" data-copy>Copy message</button>
+    </div>
+    <p class="send__status" data-status role="status"></p>
+    <p class="fine">Nothing is booked until we reply. We answer every day between 9am and 5pm.</p>
+  </div>`;
+}
+const contactFields = `
+  <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+  <div class="field"><label for="f-phone">Phone or LINE</label><input id="f-phone" name="phone" autocomplete="tel" required></div>`;
+
+let basket = {};
+try { basket = JSON.parse(localStorage.getItem('faj-basket') || '{}') || {}; } catch (e) { basket = {}; }
+const saveBasket = () => { try { localStorage.setItem('faj-basket', JSON.stringify(basket)); } catch (e) {} };
+const basketCount = () => Object.values(basket).reduce((a, b) => a + b, 0);
+
+function buildMessage(form){
+  const fd = new FormData(form), type = form.dataset.form, L = [];
+  const v = k => (fd.get(k) || '').toString().trim();
+  const add = (k, val) => { if (val) L.push(`${k}: ${val}`); };
+  const when = k => v(k) ? fmt(fromIso(v(k)), {weekday:'short', day:'numeric', month:'short', year:'numeric'}) : '';
+  if (type === 'visit'){
+    L.push('FARM VISIT REQUEST');
+    add('Visit', v('kind')); add('Where', v('place'));
+    add('Date', [when('date'), v('time')].filter(Boolean).join(', '));
+    const g = [v('adults') && `${v('adults')} adult(s)`, v('kids') && v('kids') !== '0' && `${v('kids')} child(ren)`].filter(Boolean).join(', ');
+    add('Guests', g);
+  } else if (type === 'subscribe'){
+    L.push('FARM-TO-FORK SUBSCRIPTION');
+    add('Plan', v('plan')); add('Start', v('start')); add('Handover', v('handover')); add('Delivery area', v('area'));
+    if (fd.get('eggs')) L.push('Add: weekly egg reservation');
+  } else if (type === 'order'){
+    L.push('PRODUCE ORDER');
+    Object.entries(basket).forEach(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); if (p) L.push(`${q} x ${p.name}`); });
+    if (!basketCount()) L.push('(no items yet)');
+    add('Handover', v('handover')); add('For', when('date'));
+  } else if (type === 'garden'){
+    L.push('GARDEN SPACE RENTAL');
+    add('Plan', v('plan')); add('Want to grow', v('crops'));
+  } else if (type === 'consult'){
+    L.push('FARM CONSULTING INQUIRY');
+    add('Service', v('plan')); add('Site location', v('where')); add('About the site', v('site'));
+  } else if (type === 'event'){
+    L.push('EVENT INTEREST');
+    add('Event', v('event')); add('People', v('people'));
+  } else {
+    L.push('MESSAGE FOR FARM-A-JARN');
+    add('About', v('topic'));
+  }
+  add('Name', v('name')); add('Contact', v('phone')); add('Notes', v('notes'));
+  L.push('Sent from farmajarn.com');
+  return L.join('\n');
+}
+function refreshForm(form){
+  const msg = buildMessage(form);
+  const pre = $('[data-msg]', form); if (pre) pre.textContent = msg;
+  const m = $('[data-send="messenger"]', form); if (m) m.href = `${SITE.messenger}?text=${encodeURIComponent(msg)}`;
+  const l = $('[data-send="line"]', form);
+  if (l && SITE.lineId) l.href = `https://line.me/R/oaMessage/${encodeURIComponent(SITE.lineId)}/?${encodeURIComponent(msg)}`;
+}
+function copyText(t){ try { return navigator.clipboard.writeText(t).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } }
+
+/* ============================================================ views */
+function pageHead(label, title, lede, crumb){
+  return `<div class="wrap page-head"><div class="stack">
+    <p class="crumb"><a href="#home">Home</a> / ${esc(crumb || label)}</p>
+    <p class="label">${esc(label)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div></div>`;
+}
+function eventRow(d, title, meta, body, actions){
+  return `<article class="event">
+    <div class="datebox">${d ? `<b>${d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span>` : `<b>?</b><span>Date soon</span>`}</div>
+    <div><h3>${esc(title)}</h3><div class="meta">${meta}</div>${body ? `<p style="margin-top:.6rem;max-width:62ch">${body}</p>` : ''}${actions ? `<div class="btnrow">${actions}</div>` : ''}</div>
+  </article>`;
+}
+const fbShare = hash => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE.url + '#' + hash)}`;
+function upcomingEvents(limit){
+  const rows = OPEN_DAYS.slice(0, limit).map((d, i) => eventRow(d, 'Open Farm Day',
+    `<span>${icon('clock')}${fmt(d, {weekday:'long'})}, 9am to noon</span><span>${icon('pin')}Cha-Am main farm</span><span class="pill pill--free">Free, walk in</span>`,
+    i === 0 ? 'Pick your own, see how the food is grown, ask us anything. No booking needed on this day.' : '',
+    i === 0 ? `<a class="btn btn--small" href="${SITE.mapChaam}" target="_blank" rel="noopener">${icon('pin')}Google Maps</a><a class="btn btn--small" href="${fbShare('events')}" target="_blank" rel="noopener">${icon('share')}Share on Facebook</a>` : ''));
+  return rows.join('');
+}
+const workshopRow = () => eventRow(null, 'Home Gardening 101',
+  `<span>${icon('pin')}Hua Hin</span><span>${icon('people')}Workshop</span>`,
+  'Our home gardening workshop for beginners. Last held in May 2025 at 950 THB per person. The next date is not set yet.',
+  `<a class="btn btn--small" href="#events" data-event="Home Gardening 101 (next date)">Tell me when it is scheduled</a>`);
+
+function viewHome(){
+  const now = PRODUCTS.filter(p => p.status === 'now');
+  const od = OPEN_DAYS[0];
+  return `
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="stack">
+      <p class="label">Family farm &middot; Cha-Am, Phetchaburi</p>
+      <h1>Good food, grown where you can see it.</h1>
+      <p class="lede">We grow what we want to eat and cannot find anywhere else. Tree-ripened figs, heirloom tomatoes, salad greens, fragrant herbs, happy eggs. Order ahead, pick your own, or come walk the farm.</p>
+      <div class="btnrow"><a class="btn btn--fig" href="#visit">Book a farm visit</a><a class="btn" href="#produce">See what is in season</a></div>
+      <p class="proof"><span>${icon('check')}No chemical sprays</span><span>${icon('check')}Harvested to order</span><span>${icon('check')}With you in 24 to 48 hours</span></p>
+    </div>
+    <div class="hero-photo">
+      ${ph({src:IMG.hero, label:'The farm at Cha-Am', ico:'leaf', tone:'leaf', alt:'Farm-a-jarn in Cha-Am'})}
+      <div class="hero-tag"><div><span class="label">Open Farm Day</span><strong>${fmt(od, {weekday:'long', day:'numeric', month:'long'})}</strong><span>9am to noon. Free. Walk in.</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec sec--card"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">On the list this week</p><h2>Available now</h2></div>
+      <a class="btn" href="#produce">Start an order</a></div>
+    <ul class="ledger">${now.map(p => `<li><b>${esc(p.name)}</b><i></i><span>${esc(p.note || '')}</span></li>`).join('')}</ul>
+    <p class="fine" style="margin-top:1.25rem">Order now for pickup this weekend or next week. Figs and eggs are steady all year. Everything else follows the season.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">Four ways in</p><h2>Eat it, pick it, grow it</h2></div></div>
+    <div class="grid g4">
+      <a class="door" href="#produce">${ph({src:IMG.produce, label:'Farm produce', ico:'tomato', tone:'fig'})}<h3>Order farm produce</h3><p>Pre-order for pickup in Cha-Am or Hua Hin, or for delivery. We harvest after you order.</p><span class="more">Shop the list ${icon('arrow')}</span></a>
+      <a class="door" href="#farm-to-fork">${ph({src:IMG.box, label:'Farm-to-Fork box', ico:'box', tone:'honey'})}<h3>Farm-to-Fork box</h3><p>A seasonal box twice a month. Greens, roots, herbs, tomatoes, fruit and a dozen happy eggs.</p><span class="more">See the plans ${icon('arrow')}</span></a>
+      <a class="door" href="#visit">${ph({src:IMG.welcome, label:'Farm visit', ico:'people', tone:'leaf'})}<h3>Visit and pick your own</h3><p>Open Farm Day is the first Sunday of every month. Any other day, book ahead.</p><span class="more">Book a visit ${icon('arrow')}</span></a>
+      <a class="door" href="#grow">${ph({src:IMG.garden, label:'Garden beds', ico:'pot', tone:'leaf'})}<h3>Grow with us</h3><p>Rent a garden bed that we look after for you. Or have us out to look at your soil.</p><span class="more">Rental and consulting ${icon('arrow')}</span></a>
+    </div>
+  </div></section>
+
+  <section class="sec sec--fig"><div class="wrap fig-grid">
+    <div class="stack stack--lg">
+      <div class="stack"><p class="label">The fig collection</p><h2>Figs, ripened on the tree.</h2></div>
+      <p class="lede">Figs stop ripening the moment they are picked. Ours stay on the tree until they are soft, fragrant and jammy inside. We call the other kind cardboard figs.</p>
+      <p style="color:#D9C8D0">Five of our varieties were part of a 2025 scientific study that used morphological and DNA analysis. Also in the collection: ${FIGS_MORE.join(', ')}.</p>
+      <div class="btnrow"><a class="btn btn--paper" href="#produce">Reserve figs</a><a class="btn btn--onDark" href="#post-good-figs">How to spot a good fig</a></div>
+    </div>
+    <div class="figlabels">${FIGS.map(f => `<div class="figlabel"><div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div></div>`).join('')}</div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">Announcements</p><h2>Coming up at the farm</h2></div><a class="more" href="#events">All events ${icon('arrow')}</a></div>
+    ${upcomingEvents(1)}${workshopRow()}
+  </div></section>
+
+  <section class="sec sec--leaf"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">How ordering works</p><h2>Three steps, no checkout</h2></div></div>
+    <ol class="steps">
+      <li><h3>Tell us what you want</h3><p>Build a list on the produce page or message us with items and quantities, on Messenger or LINE.</p></li>
+      <li><h3>We harvest for you</h3><p>Allow 2 to 3 days for harvesting and packing. Nothing sits in a warehouse.</p></li>
+      <li><h3>Pick up or get it delivered</h3><p>Free pickup in Cha-Am or Hua Hin by appointment. Free delivery nearby for orders over 1,500 THB. Cold-chain shipping to other provinces.</p></li>
+    </ol>
+    <p class="fine" style="margin-top:1.5rem">Figs and jams are also on the shelf at Douce France by L'Occitan in Hua Hin.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">From our visitors</p><h2>What people say after a morning here</h2></div></div>
+    <div class="quotes">${QUOTES.map(q => `<blockquote>${esc(q)}</blockquote>`).join('')}</div>
+  </div></section>
+
+  <section class="sec sec--card"><div class="wrap fb">
+    <div class="stack stack--lg">
+      <div class="stack"><p class="label">Facebook</p><h2>Follow the season as it happens</h2>
+      <p class="lede">What is ripe, what is finished, and what the hens are up to. We post in English and Thai.</p></div>
+      <div class="btnrow"><a class="btn btn--fig" href="${SITE.facebook}" target="_blank" rel="noopener">Follow on Facebook</a><a class="btn" href="${SITE.messenger}" target="_blank" rel="noopener">${icon('chat')}Message us</a></div>
+    </div>
+    <div id="fb-slot"><div class="fb-feed">${FB_POSTS.map(p => `<article class="fb-post"><h4>${esc(p[0])}</h4><p>${esc(p[1])}</p><a class="more" style="align-self:flex-start;font-size:.9rem" href="${SITE.facebook}" target="_blank" rel="noopener">Read on Facebook ${icon('arrow')}</a></article>`).join('')}</div></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">Journal</p><h2>Notes from the farm</h2></div><a class="more" href="#journal">All posts ${icon('arrow')}</a></div>
+    <div class="grid g3">${POSTS.slice(0, 3).map(postCard).join('')}</div>
+  </div></section>`;
+}
+
+function statusPill(s){
+  return s === 'now' ? '<span class="pill pill--now">Available now</span>' : s === 'out' ? '<span class="pill pill--out">Sold out</span>' : '<span class="pill pill--season">Seasonal, ask</span>';
+}
+let filter = 'all';
+function prodCards(){
+  return PRODUCTS.filter(p => filter === 'all' || p.cat === filter).map(p => `
+    <article class="prod">${ph({src:p.img, label:p.name, ico:p.ico, tone:p.tone, ratio:'1/1'})}
+      <div class="prod__body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+        <div class="prod__foot">${statusPill(p.status)}<button class="btn btn--small" type="button" data-add="${p.id}" ${p.status === 'out' ? 'disabled' : ''}>Add to order</button></div>
+      </div></article>`).join('');
+}
+function basketHtml(){
+  const rows = Object.entries(basket).map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); return p ? `<li><b>${esc(p.name)}</b><span class="qty"><button type="button" data-qty="-1" data-id="${id}" aria-label="One less ${esc(p.name)}">&minus;</button><span>${q}</span><button type="button" data-qty="1" data-id="${id}" aria-label="One more ${esc(p.name)}">+</button></span></li>` : ''; }).join('');
+  return rows ? `<ul class="basket">${rows}</ul>` : `<p class="empty">Nothing here yet. Add items from the list.</p>`;
+}
+function viewProduce(){
+  return pageHead('Farm produce', 'What is growing, and how to get it', 'Everything is pre-order. Add what you want, tell us where to hand it over, and send the list. We reply with this week\'s prices and a pickup time.') + `
+  <section class="sec--tight"><div class="wrap shop">
+    <div>
+      <div class="filters" role="group" aria-label="Filter produce">${CATS.map(c => `<button class="chip" type="button" data-filter="${c[0]}" aria-pressed="${c[0] === filter}">${c[1]}</button>`).join('')}</div>
+      <div class="prods" id="prods">${prodCards()}</div>
+    </div>
+    <aside class="order" id="order" aria-label="Your order">
+      <div class="stack" style="gap:.3rem"><p class="label">Your order</p><h3><span id="basket-count">${basketCount()}</span> item(s) on the list</h3></div>
+      <form data-form="order" novalidate class="stack">
+        <div id="basket">${basketHtml()}</div>
+        <div class="field"><label for="o-hand">Handover</label><select id="o-hand" name="handover"><option>Pickup at Cha-Am farm</option><option>Pickup at Hua Hin nursery</option><option>Delivery in Hua Hin or Cha-Am</option><option>Cold-chain shipping to another province</option></select></div>
+        <div class="field"><label for="o-date">Preferred day</label><input id="o-date" type="date" name="date" min="${minDate()}"><span class="hint">Allow 2 to 3 days for harvest and packing.</span></div>
+        <div class="field"><label for="o-name">Your name</label><input id="o-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="o-phone">Phone or LINE</label><input id="o-phone" name="phone" autocomplete="tel" required></div>
+        <div class="field"><label for="o-notes">Notes</label><textarea id="o-notes" name="notes" placeholder="Weights, ripeness, which fig varieties"></textarea></div>
+        ${sendBlock()}
+      </form>
+    </aside>
+  </div></section>
+  <section class="sec"><div class="wrap grid g3">
+    <div class="card"><h3>Pickup</h3><p>Cha-Am main farm or Hua Hin plant nursery, by appointment, at no charge. Figs and jams are also at Douce France by L'Occitan.</p></div>
+    <div class="card"><h3>Delivery</h3><p>Free in the Hua Hin and Cha-Am area for orders over 1,500 THB. For smaller orders we call a messenger and you pay on delivery.</p></div>
+    <div class="card"><h3>Other provinces</h3><p>Cold-chain shipping, any day. You pay shipping and packaging.</p></div>
+  </div></section>`;
+}
+
+function viewFork(){
+  return pageHead('Farm-to-Fork subscription', 'A box of the season, twice a month', 'One fee. Whatever is at its best goes in the box. Limited spots, because the farm is small.') + `
+  <section class="sec--tight"><div class="wrap grid g2">
+    ${PLANS.map(p => `<article class="card card--frame"><p class="label">${esc(p.name)}</p><p class="price">&#3647;${p.price} <small>${esc(p.per)}</small></p><p>${esc(p.blurb)}</p><ul class="ticks">${p.pts.map(t => `<li>${icon('check')}<span>${esc(t)}</span></li>`).join('')}</ul><a class="btn btn--fig" style="align-self:flex-start;margin-top:auto" href="#farm-to-fork" data-pick-plan="${esc(p.name)}">Choose ${esc(p.name.toLowerCase())}</a></article>`).join('')}
+  </div></section>
+  <section class="sec"><div class="wrap split">
+    <div class="stack stack--lg">
+      <div class="stack"><p class="label">In a typical box</p><h2>What comes in it</h2></div>
+      <div class="scroll-x"><table class="box"><tbody>${BOX.map(b => `<tr><th scope="row">${esc(b[0])}</th><td class="amt">${esc(b[1])}</td><td>${esc(b[2])}</td></tr>`).join('')}</tbody></table></div>
+      <p class="fine">Contents follow the season. No item or amount is guaranteed in any one box. In the hot months tomatoes and salad slow down, and pumpkin, cucumber and Asian greens take over.</p>
+    </div>
+    <div class="stack stack--lg">
+      ${ph({src:IMG.box, label:'A Farm-to-Fork box', ico:'box', tone:'honey', ratio:'3/2'})}
+      <div class="card"><p class="label">Add-on</p><h3>Weekly egg reservation</h3><p>A tray of happy eggs held for you every week. We also run a monthly delivery to Bangkok.</p><p class="fine">Ask for the current egg price when you sign up.</p></div>
+      <div class="card"><h3>Pickup and delivery</h3><p>Pickup is free at the Cha-Am farm or the Hua Hin nursery, at a time we arrange with you. Delivery is charged by distance.</p></div>
+    </div>
+  </div></section>
+  <section class="sec sec--card" id="fork-form"><div class="wrap split">
+    <div class="stack"><p class="label">Reserve a spot</p><h2>Sign up</h2><p class="lede">Fill this in and send it to us. We confirm your start date, your first box and how to pay.</p>
+      <ol class="steps" style="grid-template-columns:1fr;margin-top:1rem"><li><h4>Send the request</h4></li><li><h4>We confirm your spot and first box</h4></li><li><h4>Pick up or receive your box, twice a month</h4></li></ol></div>
+    <div class="formcard"><form data-form="subscribe" novalidate>
+      <fieldset class="field"><legend>Plan</legend><div class="choices">
+        <label class="choice"><input type="radio" name="plan" value="Season plan, 4,000 THB" checked><span><b>Season plan</b><span>&#3647;4,000 for 4 months</span></span></label>
+        <label class="choice"><input type="radio" name="plan" value="Yearly plan, 11,500 THB"><span><b>Yearly plan</b><span>&#3647;11,500 for the year</span></span></label>
+      </div></fieldset>
+      <div class="fields">
+        <div class="field"><label for="s-start">Start</label><select id="s-start" name="start"><option>As soon as there is a spot</option><option>Next month</option><option>Next season</option></select></div>
+        <div class="field"><label for="s-hand">Handover</label><select id="s-hand" name="handover"><option>Pickup at Cha-Am farm</option><option>Pickup at Hua Hin nursery</option><option>Delivery (fee by distance)</option></select></div>
+        <div class="field field--wide"><label for="s-area">Delivery area, if you chose delivery</label><input id="s-area" name="area" placeholder="Neighbourhood or condo name"></div>
+        <label class="choice field--wide"><input type="checkbox" name="eggs" value="1"><span><b>Add a weekly egg reservation</b><span>We reply with the current price</span></span></label>
+        ${contactFields}
+        <div class="field field--wide"><label for="s-notes">Notes</label><textarea id="s-notes" name="notes" placeholder="Household size, things you do not eat"></textarea></div>
+      </div>
+      ${sendBlock()}
+    </form></div>
+  </div></section>`;
+}
+
+function viewVisit(){
+  const od = OPEN_DAYS[0];
+  return pageHead('Farm visit', 'Come see how your food is grown', 'Walk the beds and greenhouses, meet the hens, harvest your own. Good for families, couples and curious cooks.') + `
+  <section class="sec--tight"><div class="wrap split">
+    <div class="stack stack--lg">
+      ${ph({src:IMG.community, label:'Visitors at the farm', ico:'people', tone:'leaf', ratio:'3/2'})}
+      <div class="card card--frame"><p class="label">No booking needed</p><h3>Open Farm Day</h3><p>First Sunday of every month, 9am to noon, at the Cha-Am farm. Next one: <strong>${longDate(od)}</strong>.</p><a class="more" style="align-self:flex-start" href="#events">See all dates ${icon('arrow')}</a></div>
+      <ul class="ticks">
+        <li>${icon('check')}<span>Any other day is by appointment. Book 2 to 3 days ahead.</span></li>
+        <li>${icon('check')}<span>Pick-your-own depends on what is ripe. We tell you when we confirm.</span></li>
+        <li>${icon('check')}<span>Please do not come to the farm without an appointment.</span></li>
+        <li>${icon('check')}<span>Private tours for schools and groups are welcome. Tell us the group size.</span></li>
+      </ul>
+    </div>
+    <div class="formcard"><div class="stack" style="gap:.4rem"><p class="label">Booking request</p><h2>Book a farm visit</h2></div>
+      <form data-form="visit" novalidate>
+      <fieldset class="field"><legend>Kind of visit</legend><div class="choices">
+        <label class="choice"><input type="radio" name="kind" value="Farm visit and tour" checked><span><b>Farm visit and tour</b><span>A walk around with one of us</span></span></label>
+        <label class="choice"><input type="radio" name="kind" value="Pick-your-own"><span><b>Pick-your-own</b><span>Harvest your own and take it home</span></span></label>
+        <label class="choice"><input type="radio" name="kind" value="Private group or school visit"><span><b>Group or school</b><span>Private educational visit</span></span></label>
+      </div></fieldset>
+      <fieldset class="field"><legend>Where</legend><div class="choices">
+        <label class="choice"><input type="radio" name="place" value="Cha-Am main farm" checked><span><b>Cha-Am</b><span>Main farm</span></span></label>
+        <label class="choice"><input type="radio" name="place" value="Hua Hin plant nursery"><span><b>Hua Hin</b><span>Plant nursery</span></span></label>
+      </div></fieldset>
+      <div class="fields">
+        <div class="field"><label for="v-date">Date</label><input id="v-date" type="date" name="date" min="${minDate()}" required></div>
+        <div class="field"><label for="v-time">Arrival time</label><select id="v-time" name="time">${['9:00','10:00','11:00','13:00','14:00','15:00','16:00'].map(t => `<option>${t}</option>`).join('')}</select></div>
+        <div class="field"><label for="v-adults">Adults</label><input id="v-adults" type="number" name="adults" min="1" max="60" value="2" required></div>
+        <div class="field"><label for="v-kids">Children</label><input id="v-kids" type="number" name="kids" min="0" max="60" value="0"></div>
+        ${contactFields}
+        <div class="field field--wide"><label for="v-notes">Notes</label><textarea id="v-notes" name="notes" placeholder="What you would like to see or pick"></textarea></div>
+      </div>
+      ${sendBlock()}
+    </form></div>
+  </div></section>`;
+}
+
+function viewEvents(){
+  return pageHead('Events', 'Open days, workshops and markets', 'Announcements go here first, then on Facebook. Subscribers hear about workshops early.') + `
+  <section class="sec--tight"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">Coming up</p><h2>Next at the farm</h2></div></div>
+    ${upcomingEvents(3)}${workshopRow()}
+  </div></section>
+  <section class="sec sec--card" id="event-form"><div class="wrap split">
+    <div class="stack"><p class="label">Stay in the loop</p><h2>Ask about an event</h2><p class="lede">Tell us which event you want and how many are coming. We message you when a date is set or a place opens.</p>
+      <div class="btnrow" style="margin-top:.5rem"><a class="btn" href="${SITE.facebook}" target="_blank" rel="noopener">Follow on Facebook</a></div></div>
+    <div class="formcard"><form data-form="event" novalidate><div class="fields">
+      <div class="field field--wide"><label for="e-event">Event</label><select id="e-event" name="event"><option>Home Gardening 101 (next date)</option><option>Open Farm Day</option><option>Gardeners Meetup</option><option>Private workshop for a group</option></select></div>
+      <div class="field"><label for="e-people">People</label><input id="e-people" type="number" name="people" min="1" max="60" value="1"></div>
+      ${contactFields}
+      <div class="field field--wide"><label for="e-notes">Notes</label><textarea id="e-notes" name="notes"></textarea></div>
+    </div>${sendBlock()}</form></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">Archive</p><h2>Past events</h2></div></div>
+    <div class="scroll-x"><table class="past"><thead><tr><th>Date</th><th>Event</th><th>Place</th><th>Entry</th></tr></thead><tbody>
+    ${PAST_EVENTS.map(e => `<tr><td>${fmt(fromIso(e[0]), {day:'numeric', month:'short', year:'numeric'})}</td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td>${esc(e[3])}</td></tr>`).join('')}
+    </tbody></table></div>
+  </div></section>`;
+}
+
+function viewGrow(){
+  return pageHead('Grow with us', 'Your own bed, or our eyes on your soil', 'Two services for people who want to grow food and want it to work.', 'Grow with us') + `
+  <section class="sec--tight" id="sec-garden"><div class="wrap split">
+    <div class="stack stack--lg">
+      <div class="stack"><p class="label">Garden space rental</p><h2>A garden bed we look after for you</h2>
+      <p class="lede">You choose the crops. We plan, plant, water, weed and send you photos. The harvest is all yours.</p></div>
+      <ul class="ticks">${['Full-service bed with native soil, compost and Integrated Pest Management','Garden planning around your crops and the season','Built-in automatic irrigation','Seedlings such as carrot, lettuce, tomato, kale, salad mix and flowers','Daily care, watering and weeding','Advice and hands-on teaching whenever you visit','Seed sourcing for rare and specialty plants','Weekly photo updates by email','Visit your bed any time, by appointment','Free delivery 1 to 2 times per season in Cha-Am and Hua Hin'].map(t => `<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul>
+    </div>
+    <div class="stack stack--lg">${ph({src:IMG.garden, label:'Rental garden beds', ico:'pot', tone:'leaf', ratio:'3/2'})}
+      <div class="grid g2" style="gap:1rem">
+        <article class="card"><p class="label">Outdoor bed &middot; 117 &times; 273 cm</p><p class="price">&#3647;3,450 <small>per 4-month season</small></p><p>&#3647;9,950 for a full year. Extend by the month for &#3647;790. Best for vegetables and flowers.</p></article>
+        <article class="card"><p class="label">Greenhouse spot</p><p class="price">&#3647;10,350 <small>per year</small></p><p>One growing spot under cover. Best for figs and blackberries. You can adopt a tree that is already growing.</p></article>
+      </div>
+      <p class="fine">First come, first served. Space is limited. Half beds are sometimes possible if we can match you with another gardener.</p>
+    </div>
+  </div></section>
+  <section class="sec sec--leaf"><div class="wrap grid g3">
+    <div class="stack"><h3>What grows well</h3><p>Salad greens, kale, rocket, sweet potato, radish, beet and tomato. Asparagus and pepper can take more than one season. Large fruit trees are not a fit.</p></div>
+    <div class="stack"><h3>If a crop fails</h3><p>You get up to 80% of a comparable harvest from our own production beds. If nothing can be harvested by the end of the season, which is unlikely, you get a refund.</p></div>
+    <div class="stack"><h3>Bed journals</h3><p>Every bed gets its own page of photo updates. Current and past gardeners: ${BEDS.map(esc).join(', ')}.</p></div>
+  </div></section>
+  <section class="sec" id="sec-consulting"><div class="wrap split">
+    <div class="stack stack--lg">${ph({src:IMG.consulting, label:'Farm consulting visit', ico:'sprig', tone:'honey', ratio:'3/2'})}
+      <div class="grid g2" style="gap:1rem">
+        <article class="card"><p class="label">Per site visit</p><p class="price">&#3647;1,500 <small>per session</small></p><p>1.5 to 2 hours on site in Hua Hin, Cha-Am or Pranburi. Travel time not counted.</p></article>
+        <article class="card"><p class="label">Yearly plan</p><p class="price">From &#3647;15,000</p><p>First consulting sessions, then monthly visits and updates.</p></article>
+      </div>
+    </div>
+    <div class="stack stack--lg">
+      <div class="stack"><p class="label">Farm consulting</p><h2>Every farm is different. So is every grower.</h2>
+      <p class="lede">We assess the site, set goals and a timeline with you, and leave you with an action plan.</p></div>
+      <ul class="ticks">${['New farmers and agri-business owners starting out','Homeowners with difficult soil: heavy clay, sand, or pH too high or low','Growers of figs, blackberries, blueberries or flowers','Farm and garden planning, including permaculture design','Pest and disease problems'].map(t => `<li>${icon('check')}<span>${t}</span></li>`).join('')}</ul>
+      <ol class="steps" style="grid-template-columns:1fr"><li><h4>Send an inquiry</h4><p>Tell us about your site and what you want from it.</p></li><li><h4>First conversation, online and free</h4><p>We check the fit and outline a plan, budget and timeline.</p></li><li><h4>Consulting begins</h4><p>Site visits and ongoing support.</p></li></ol>
+    </div>
+  </div></section>
+  <section class="sec sec--card"><div class="wrap grid g2">
+    <div class="formcard"><div class="stack" style="gap:.4rem"><p class="label">Garden space rental</p><h3>Ask about a bed</h3></div>
+      <form data-form="garden" novalidate><div class="fields">
+        <div class="field field--wide"><label for="g-plan">Plan</label><select id="g-plan" name="plan"><option>Outdoor bed, one season (3,450 THB)</option><option>Outdoor bed, full year (9,950 THB)</option><option>Greenhouse spot, full year (10,350 THB)</option><option>Half bed, if available</option></select></div>
+        <div class="field field--wide"><label for="g-crops">What would you like to grow?</label><input id="g-crops" name="crops"></div>
+        <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="g-phone">Phone or LINE</label><input id="g-phone" name="phone" autocomplete="tel" required></div>
+      </div>${sendBlock()}</form></div>
+    <div class="formcard"><div class="stack" style="gap:.4rem"><p class="label">Farm consulting</p><h3>Send an inquiry</h3></div>
+      <form data-form="consult" novalidate><div class="fields">
+        <div class="field"><label for="c-plan">Service</label><select id="c-plan" name="plan"><option>Single site visit (1,500 THB)</option><option>Yearly plan (from 15,000 THB)</option><option>Not sure yet</option></select></div>
+        <div class="field"><label for="c-where">Where is the site?</label><input id="c-where" name="where" placeholder="Hua Hin, Cha-Am, Pranburi"></div>
+        <div class="field field--wide"><label for="c-site">About the site</label><textarea id="c-site" name="site" placeholder="Size, soil, what you grow or want to grow, what is going wrong"></textarea></div>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="c-phone">Phone or LINE</label><input id="c-phone" name="phone" autocomplete="tel" required></div>
+      </div>${sendBlock()}</form></div>
+  </div></section>`;
+}
+
+function postDate(p){ return p.dateLabel || (p.date ? fmt(fromIso(p.date), {day:'numeric', month:'long', year:'numeric'}) : ''); }
+function postCard(p){
+  return `<a class="post-card" href="#post-${p.slug}">${ph({src:p.img, label:p.cat, ico:p.ico, tone:p.tone, ratio:'3/2', alt:p.title})}
+    <p class="byline"><span class="label">${esc(p.cat)}</span>${postDate(p) ? `<span>${postDate(p)}</span>` : ''}</p><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></a>`;
+}
+let jcat = 'All';
+function viewJournal(){
+  const cats = ['All', ...new Set(POSTS.map(p => p.cat))];
+  return pageHead('Journal', 'Notes from the farm', 'Farm notes, a little science and recipes for what is in the box.') + `
+  <section class="sec--tight"><div class="wrap">
+    <div class="filters" role="group" aria-label="Filter posts">${cats.map(c => `<button class="chip" type="button" data-jcat="${esc(c)}" aria-pressed="${c === jcat}">${esc(c)}</button>`).join('')}</div>
+    <div class="grid g3" id="posts">${POSTS.filter(p => jcat === 'All' || p.cat === jcat).map(postCard).join('')}</div>
+  </div></section>`;
+}
+function viewPost(slug){
+  const p = POSTS.find(x => x.slug === slug);
+  if (!p) return viewJournal();
+  const body = p.body.map(b => Array.isArray(b) ? `<ul>${b.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : b.startsWith('## ') ? `<h3>${esc(b.slice(3))}</h3>` : b.startsWith('[') ? `<p><span class="todo">${esc(b)}</span></p>` : `<p>${esc(b)}</p>`).join('');
+  const others = POSTS.filter(x => x.slug !== slug).slice(0, 3);
+  return `<section class="sec--tight"><div class="wrap"><article class="article">
+    <p class="crumb"><a href="#home">Home</a> / <a href="#journal">Journal</a></p>
+    <p class="byline"><span class="label">${esc(p.cat)}</span>${postDate(p) ? `<span>${postDate(p)}</span>` : ''}</p>
+    <h1 style="font-size:clamp(2.1rem,4.6vw,3.3rem)">${esc(p.title)}</h1>
+    ${ph({src:p.img, label:p.title, ico:p.ico, tone:p.tone, ratio:'16/9'})}
+    <div class="prose">${body}</div>
+    <div class="btnrow" style="border-top:1px solid var(--line);padding-top:1.25rem">
+      <a class="btn btn--small" href="${fbShare('post-' + p.slug)}" target="_blank" rel="noopener">${icon('share')}Share on Facebook</a>
+      <a class="btn btn--small" href="${SITE.messenger}" target="_blank" rel="noopener">${icon('chat')}Ask us about this</a>
+    </div>
+  </article></div></section>
+  <section class="sec sec--card"><div class="wrap"><div class="sec-head"><h2>Keep reading</h2><a class="more" href="#journal">All posts ${icon('arrow')}</a></div><div class="grid g3">${others.map(postCard).join('')}</div></div></section>`;
+}
+
+function viewAbout(){
+  return pageHead('About us', 'A small family farm that grows gourmet plants', 'We are in Cha-Am, Thailand. We grow good food that is hard to find here, and we grow it locally, sustainably and correctly.') + `
+  <section class="sec--tight"><div class="wrap split">
+    ${ph({src:IMG.team, label:'The people of Farm-a-jarn', ico:'people', tone:'leaf', ratio:'4/3'})}
+    <div class="prose">
+      <h2>We grow it because we want to eat it</h2>
+      <p>Seasonal vegetables, figs, berries, herbs, edible flowers, finger lime, specialty mushrooms and eggs. Most of it is hard to find fresh around here. So we grow it ourselves, in soil, on a small scale.</p>
+      <p>Produce is harvested to order and reaches you within 24 to 48 hours. You can also come and harvest it yourself.</p>
+      <p>We do not just order seeds online and grow from a bag. We have visited the original seed houses in the United States and seen where our varieties begin.</p>
+    </div>
+  </div></section>
+  <section class="sec sec--leaf"><div class="wrap">
+    <div class="sec-head"><div class="stack"><p class="label">How we grow</p><h2>Science-backed, small-scale, in the open</h2></div></div>
+    <div class="grid g3">
+      <div class="stack"><h3>No chemical sprays</h3><p>We use Integrated Pest Management: monitoring, action thresholds, biological and cultural controls, beneficial organisms, neem extract and wood vinegar. A diseased plant comes out early so the rest stay healthy.</p></div>
+      <div class="stack"><h3>Hens that live like hens</h3><p>A small flock with outdoor access. No antibiotics, no synthetic hormones. They eat kale, herbs, figs, papaya, grass and bugs.</p></div>
+      <div class="stack"><h3>Not certified, on purpose</h3><p>We chose not to pursue certification. Instead the gate is open. Come on an Open Farm Day, look around and ask us anything.</p></div>
+      <div class="stack"><h3>A farm that does research</h3><p>Five of our fig varieties were part of a 2025 scientific study using morphological and DNA analysis. The farm supplies plant material for research.</p></div>
+      <div class="stack"><h3>Nature's own review</h3><p>Oriental Pied Hornbills visit to eat our papaya. Stingless bees pollinate the crops. Wildlife that stays tells you something a label cannot.</p></div>
+      <div class="stack"><h3>Honest feedback welcome</h3><p>We want a community built on good food and mutual respect. If something was not right, tell us.</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap split">
+    <div class="prose">
+      <h2>Beyond the farm gate</h2>
+      <p>We run Open Farm Days, home gardening workshops, gardeners' meetups and private educational visits. You will also find us at farmers' markets and community fairs around Hua Hin.</p>
+      <p>We supply specialty produce to restaurants, chefs and hotels in the area. Figs and jams are on the shelf at Douce France by L'Occitan.</p>
+      <div class="btnrow"><a class="btn btn--fig" href="#visit">Book a visit</a><a class="btn" href="#contact">Contact us</a></div>
+    </div>
+    ${ph({src:IMG.community2, label:'A community day at the farm', ico:'people', tone:'honey', ratio:'3/2'})}
+  </div></section>`;
+}
+
+function viewContact(){
+  return pageHead('Contact', 'Talk to real people', 'A person who works on the farm answers every message. Every day, 9am to 5pm.') + `
+  <section class="sec--tight"><div class="wrap split">
+    <div class="stack stack--lg">
+      <ul class="clist">
+        <li><span>Messenger</span><span><a href="${SITE.messenger}" target="_blank" rel="noopener">m.me/farm.a.jarn</a><br><span class="fine">The fastest way to reach us</span></span></li>
+        <li><span>LINE</span><span>${SITE.lineId ? esc(SITE.lineId) : '<span class="todo">[YOUR LINE ID]</span>'}</span></li>
+        <li><span>Phone</span><span><a href="${SITE.phoneHref}">${SITE.phone}</a></span></li>
+        <li><span>WhatsApp</span><span>${SITE.whatsapp}</span></li>
+        <li><span>Email</span><span><a href="mailto:${SITE.email}">${SITE.email}</a></span></li>
+        <li><span>Main farm</span><span>Cha-Am, Phetchaburi<br><a href="${SITE.mapChaam}" target="_blank" rel="noopener">Open in Google Maps</a></span></li>
+        <li><span>Nursery</span><span>Hua Hin, Prachuap Khiri Khan<br><span class="fine">We send the location when we confirm your visit</span></span></li>
+        <li><span>Hours</span><span>Monday to Sunday, 9am to 5pm<br><span class="fine">Visits by appointment, except Open Farm Day</span></span></li>
+        <li><span>Follow</span><span><a href="${SITE.facebook}" target="_blank" rel="noopener">Facebook</a> &middot; <a href="${SITE.youtube}" target="_blank" rel="noopener">YouTube</a></span></li>
+      </ul>
+    </div>
+    <div class="formcard"><div class="stack" style="gap:.4rem"><p class="label">Write to us</p><h2>Send a message</h2></div>
+      <form data-form="contact" novalidate><div class="fields">
+        <div class="field field--wide"><label for="m-topic">About</label><select id="m-topic" name="topic"><option>Ordering produce</option><option>Farm-to-Fork subscription</option><option>Farm visit</option><option>Garden space rental</option><option>Farm consulting</option><option>Restaurant or hotel supply</option><option>Something else</option></select></div>
+        ${contactFields}
+        <div class="field field--wide"><label for="m-notes">Message</label><textarea id="m-notes" name="notes" required></textarea></div>
+      </div>${sendBlock()}</form></div>
+  </div></section>
+  <section class="sec"><div class="wrap"><div class="sec-head"><div class="stack"><p class="label">Questions people ask</p><h2>FAQ</h2></div></div>
+    <div style="max-width:860px">${FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+  </div></section>`;
+}
+
+function viewLegal(){
+  return pageHead('Legal', 'Privacy, disclaimer and terms', '', 'Legal') + `<section class="sec--tight"><div class="wrap prose">
+    ${['Privacy Policy','Disclaimer','Terms of Use'].map(t => `<h3>${t}</h3><p><span class="todo">[Text carries over from the current site]</span></p>`).join('')}
+  </div></section>`;
+}
+
+/* ============================================================ router */
+const VIEWS = {home:viewHome, produce:viewProduce, 'farm-to-fork':viewFork, visit:viewVisit, events:viewEvents, grow:viewGrow, 'garden-rental':viewGrow, consulting:viewGrow, journal:viewJournal, about:viewAbout, contact:viewContact, legal:viewLegal};
+const NAV_OF = {'garden-rental':'grow', consulting:'grow'};
+const app = $('#app');
+function route(){
+  let h = (location.hash || '').replace(/^#/, '') || 'home';
+  let html;
+  if (h.startsWith('post-')) html = viewPost(h.slice(5));
+  else { if (!VIEWS[h]) h = 'home'; html = VIEWS[h](); }
+  app.innerHTML = html;
+  const navKey = h.startsWith('post-') ? 'journal' : (NAV_OF[h] || h);
+  $$('[data-nav]').forEach(a => a.dataset.nav === navKey ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#nav').classList.remove('is-open'); $('#menu-btn').setAttribute('aria-expanded', 'false');
+  $$('form[data-form]', app).forEach(refreshForm);
+  sweepImages();
+  if (h === 'home') mountFacebook();
+  const target = h === 'consulting' ? $('#sec-consulting') : h === 'garden-rental' ? $('#sec-garden') : null;
+  if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+}
+
+/* photos: if a photo cannot load, remove it so the framed label shows */
+document.addEventListener('error', e => { if (e.target && e.target.tagName === 'IMG') e.target.remove(); }, true);
+function sweepImages(){ $$('img').forEach(i => { if (i.complete && i.naturalWidth === 0) i.remove(); }); }
+
+/* Facebook Page plugin: mounted only where outside content can load (the live site) */
+let remoteOk = false;
+function mountFacebook(){
+  const slot = $('#fb-slot');
+  if (!slot || !remoteOk) return;
+  slot.innerHTML = `<div class="fb-frame"><iframe title="Farm-a-jarn on Facebook" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(SITE.facebook)}&tabs=timeline&width=500&height=640&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"></iframe></div>`;
+}
+const probe = new Image();
+probe.onload = () => { remoteOk = true; mountFacebook(); };
+probe.src = U + '2022/09/cropped-logo-site-270x270.webp';
+
+/* ============================================================ events */
+function updateBasket(){
+  const b = $('#basket'); if (!b) return;
+  b.innerHTML = basketHtml();
+  $('#basket-count').textContent = basketCount();
+  saveBasket();
+  refreshForm($('form[data-form="order"]'));
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-qty],[data-filter],[data-jcat],[data-send],[data-copy],[data-pick-plan],[data-event],#menu-btn');
+  if (!t) return;
+  if (t.id === 'menu-btn'){
+    const open = $('#nav').classList.toggle('is-open'); t.setAttribute('aria-expanded', String(open)); return;
+  }
+  if (t.dataset.add){
+    basket[t.dataset.add] = (basket[t.dataset.add] || 0) + 1; updateBasket();
+    const old = t.textContent; t.textContent = 'Added'; setTimeout(() => { t.textContent = old; }, 900); return;
+  }
+  if (t.dataset.qty){
+    const id = t.dataset.id; basket[id] = (basket[id] || 0) + Number(t.dataset.qty); if (basket[id] <= 0) delete basket[id]; updateBasket(); return;
+  }
+  if (t.dataset.filter){
+    filter = t.dataset.filter; $('#prods').innerHTML = prodCards();
+    $$('[data-filter]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === filter))); sweepImages(); return;
+  }
+  if (t.dataset.jcat){
+    jcat = t.dataset.jcat; $('#posts').innerHTML = POSTS.filter(p => jcat === 'All' || p.cat === jcat).map(postCard).join('');
+    $$('[data-jcat]').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.jcat === jcat))); sweepImages(); return;
+  }
+  if (t.dataset.pickPlan){
+    e.preventDefault();
+    const r = $$('input[name="plan"]').find(i => i.value.startsWith(t.dataset.pickPlan)); if (r){ r.checked = true; refreshForm(r.form); }
+    $('#fork-form').scrollIntoView(); return;
+  }
+  if (t.dataset.event){
+    const go = () => { const s = $('#e-event'); if (s){ s.value = t.dataset.event; refreshForm(s.form); $('#event-form').scrollIntoView(); } };
+    if (location.hash === '#events'){ e.preventDefault(); go(); } else setTimeout(go, 60);
+    return;
+  }
+  const form = t.closest('form'); if (!form) return;
+  const status = $('[data-status]', form), msg = buildMessage(form);
+  const say = s => { if (status) status.textContent = s; };
+  if (t.hasAttribute('data-copy')){
+    copyText(msg).then(ok => say(ok ? 'Message copied.' : 'Could not copy here. Select the text above and copy it.')); return;
+  }
+  if (t.dataset.send){
+    if (form.dataset.form === 'order' && !basketCount()){ e.preventDefault(); say('Add at least one item to your order first.'); return; }
+    if (!form.checkValidity()){ e.preventDefault(); form.reportValidity(); say('Please fill in the marked fields first.'); return; }
+    if (t.dataset.send === 'line' && !SITE.lineId){ e.preventDefault(); copyText(msg); say('LINE ID not added yet: [YOUR LINE ID]. Message copied so you can paste it.'); return; }
+    copyText(msg);
+    say('Opening the chat. Your message is also copied, so paste it if the chat opens empty.');
+  }
+});
+document.addEventListener('input', e => { const f = e.target.closest('form[data-form]'); if (f) refreshForm(f); });
+document.addEventListener('change', e => { const f = e.target.closest('form[data-form]'); if (f) refreshForm(f); });
+document.addEventListener('submit', e => e.preventDefault());
+
+/* ============================================================ start */
+$('#notice').innerHTML = `Next Open Farm Day: <strong>${fmt(OPEN_DAYS[0], {weekday:'long', day:'numeric', month:'long'})}</strong>, 9am to noon, Cha-Am. <a href="#events">Details</a>`;
+$('#year').textContent = new Date().getFullYear();
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
